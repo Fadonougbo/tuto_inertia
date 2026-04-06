@@ -2,7 +2,6 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 use Laravel\Fortify\Features;
 
 Route::inertia('/', 'welcome', [
@@ -14,12 +13,19 @@ Route::get("demo/users",function(){
     return inertia('demo/users',[
         'users'=>User::all()
     ]);
-});
 
-Route::get('/demo',function(){
+})->name('demo.users');
 
-    return view('demo');
-});
+
+Route::get("demo/user/{user}",function(User $user){
+   
+    return inertia('demo/user',[
+        'user'=>$user
+    ]);
+})->name('demo.user');
+
+
+
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');

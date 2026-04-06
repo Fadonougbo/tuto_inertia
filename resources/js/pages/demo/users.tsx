@@ -1,13 +1,33 @@
-const Users=({users})=>{
+import { user } from "@/routes/demo";
+import { User } from "@/types";
+import { Head, Link } from "@inertiajs/react"
+
+const Users=({users}:{users:User[]})=>{
 
 
-    console.log(users)
     return (
-        <ul>
+       <>
+
+        <head>
+            <title>Users</title>
+        </head>
+
+         <ul>
             {
-                users.map((user)=><li key={user.id}>{user.name}</li>)
+                users.map((element)=>
+                
+                    <li key={element.id}>
+                        
+                        <Link href={user({user:element.id})} className="active">
+                        {element.name}
+                        </Link>
+
+                    </li>
+                
+                )
             }
         </ul>
+       </>
     )
 }
 
